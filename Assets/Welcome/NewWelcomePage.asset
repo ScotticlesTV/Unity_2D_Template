@@ -25,7 +25,7 @@ MonoBehaviour:
     m_Untranslated: Welcome to 2D URP Project
   m_Description:
     m_Untranslated: "This project is configured with an empty scene and a default Universal Render Pipeline 2D Renderer to get you started with your 2D Game. \n\nNew to 2D? Click on Explore 2D to learn more.\n\nHave fun!"
-  m_MaskEditor: 0
+  m_MaskEditor: 1
   m_Buttons:
   - Text:
       m_Untranslated: Explore 2D

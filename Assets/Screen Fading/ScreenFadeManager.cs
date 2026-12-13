@@ -2,17 +2,22 @@ using UnityEngine;
 
 public class ScreenFadeManager : MonoBehaviour
 {
-    [Header("Fade Config")]
+    [Header("Fade Defaults")]
     [Tooltip("The default color the screen should fade with unless otherwise set.")]
     public Color defaultFadeColor = new Color(0, 0, 0, 1);
+    public float defaultFadeDuration = 1.0f;
+
+    [Header("Start Fade Config")]
     [Tooltip("Whether the screen should fade on entering the level.")]
     public bool shouldFadeOnStart = false;
+    public Color startFadeColor = new Color(0, 0, 0, 1);
     [Tooltip("How long the screen fade should take on the level start.")]
     public float startFadeDuration = 1.0f;
 
-
+    [Header("Exit Fade Config")]
     [Tooltip("Whether the screen should fade on exiting the level.")]
     public bool shouldFadeOnExit = false;
+    public Color exitFadeColor = new Color(0, 0, 0, 1);
     [Tooltip("How long the screen fade should take on exiting the level.")]
     public float exitFadeDuration = 1.0f;
 
@@ -36,35 +41,38 @@ public class ScreenFadeManager : MonoBehaviour
         if (shouldFadeOnStart)
         {
             FadeObject fadingObject = Instantiate(fadeObject, canvas.transform).GetComponent<FadeObject>();
-            fadingObject.SetFadeColor(defaultFadeColor);
-            fadingObject.startFade(1, 0, startFadeDuration);
+            fadingObject.SetFadeColor(startFadeColor);
+            fadingObject.SetFadeDuration(startFadeDuration);
+            fadingObject.startFade(1, 0);
         }
-    }
-
-    /// <summary>
-    /// Public method to fade the screen out over the specified duration.
-    /// </summary>
-    /// <param name="fadeDuration">The time over which to fade the screen.</param>
-    public void FadeIn(float fadeDuration)
-    {
-        FadeObject fadingObject = Instantiate(fadeObject, canvas.transform).GetComponent<FadeObject>();
-        fadingObject.SetFadeColor(defaultFadeColor);
-        fadingObject.startFade(1, 0, fadeDuration); 
     }
 
     /// <summary>
     /// Public method to fade the screen in over the specified duration.
     /// </summary>
     /// <param name="fadeDuration">The time over which to fade the screen.</param>
+    public void FadeIn(float fadeDuration)
+    {
+        FadeObject fadingObject = Instantiate(fadeObject, canvas.transform).GetComponent<FadeObject>();
+        fadingObject.SetFadeColor(defaultFadeColor);
+        fadingObject.SetFadeDuration(fadeDuration);
+        fadingObject.startFade(1, 0); 
+    }
+
+    /// <summary>
+    /// Public method to fade the screen out over the specified duration.
+    /// </summary>
+    /// <param name="fadeDuration">The time over which to fade the screen.</param>
     public void FadeOut(float fadeDuration)
     {
         FadeObject fadingObject = Instantiate(fadeObject, canvas.transform).GetComponent<FadeObject>();
         fadingObject.SetFadeColor(defaultFadeColor);
-        fadingObject.startFade(0, 1, fadeDuration);
+        fadingObject.SetFadeDuration(fadeDuration);
+        fadingObject.startFade(0, 1);
     }
 
     /// <summary>
-    /// Public method to fade the screen in over the specified duration and set whether the fade object should be destroyed when the fade is complete.
+    /// Public method to fade the screen out over the specified duration and set whether the fade object should be destroyed when the fade is complete.
     /// </summary>
     /// <param name="fadeDuration">The time over which to fade the screen.</param
     /// <param name="shouldDestroyOnComplete">Whether to destroy the fade object when the fade is complete.</param>
@@ -72,7 +80,8 @@ public class ScreenFadeManager : MonoBehaviour
     {
         FadeObject fadingObject = Instantiate(fadeObject, canvas.transform).GetComponent<FadeObject>();
         fadingObject.SetFadeColor(defaultFadeColor);
+        fadingObject.SetFadeDuration(fadeDuration);
         fadingObject.SetDestroyOnComplete(shouldDestroyOnComplete);
-        fadingObject.startFade(0, 1, fadeDuration);
+        fadingObject.startFade(0, 1);
     }
 }

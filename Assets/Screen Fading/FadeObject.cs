@@ -7,11 +7,13 @@ public class FadeObject : MonoBehaviour
     private CanvasGroup fader;
     private Image image;
     private bool shouldDestroyOnComplete = true;
+    private float fadeDuration = 0.0f;
 
     void Awake()
     {
         fader = GetComponent<CanvasGroup>();
         image = GetComponent<Image>();
+        fadeDuration = FindAnyObjectByType<ScreenFadeManager>().defaultFadeDuration;
     }
 
     /// <summary>
@@ -45,6 +47,15 @@ public class FadeObject : MonoBehaviour
         shouldDestroyOnComplete = destroyOnComplete;
     }
 
+    /// <summary>
+    /// Set the time over which the fade object should fade from the start opacity to the end opacity..
+    /// </summary>
+    /// <param name="fadeDuration">The time over which to fade from the start opacity to the end opacity.</param>
+    public void SetFadeDuration(float fadeDuration)
+    {
+        this.fadeDuration = fadeDuration;
+    }
+
 
     /// <summary>
     /// Start fading the Fade Object, lerping the opacity from the start opacting to the end opacity over the selected duration.
@@ -52,7 +63,7 @@ public class FadeObject : MonoBehaviour
     /// <param name="startOpacity">The opacity to start the fading at.</param>
     /// <param name="endOpacity">The opacity to end the fading at.</param>
     /// <param name="fadeDuration">The time over which to fade from the start opacity to the end opacity.</param>
-    public void startFade(float startOpacity, float endOpacity, float fadeDuration)
+    public void startFade(float startOpacity, float endOpacity)
     {
         StartCoroutine(Fade(startOpacity, endOpacity, fadeDuration));
     }
@@ -72,7 +83,7 @@ public class FadeObject : MonoBehaviour
         
         if (shouldDestroyOnComplete)
         {
-            Destroy(this.gameObject);
+            Destroy(gameObject);
         }
     }
 }

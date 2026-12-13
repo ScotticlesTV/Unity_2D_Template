@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 579f019eb5d26450982c6ae506c6c3ff, type: 3}
   m_Name: TutorialProjectSettings
   m_EditorClassIdentifier: Unity.Tutorials.Editor::Unity.Tutorials.Editor.TutorialProjectSettings
-  m_WelcomePage: {fileID: 11400000, guid: 49ba57cdb4db34d1098e3104407d91ad, type: 2}
+  m_WelcomePage: {fileID: 11400000, guid: 477e6208598c2f74494a255451a255a4, type: 2}
   m_InitialScene: {fileID: 0}
   m_InitialCameraSettings:
     m_CameraMode: 0
