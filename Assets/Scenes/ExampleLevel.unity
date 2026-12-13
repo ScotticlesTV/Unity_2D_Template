@@ -559,10 +559,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenFadeManager
   defaultFadeColor: {r: 0, g: 0, b: 0, a: 1}
-  defaultFadeTime: 1
+  defaultFadeDuration: 1
   shouldFadeOnStart: 1
+  startFadeColor: {r: 0, g: 0, b: 0, a: 1}
   startFadeDuration: 1
   shouldFadeOnExit: 1
+  exitFadeColor: {r: 0, g: 0, b: 0, a: 1}
   exitFadeDuration: 1
   fadeObject: {fileID: 6924652639418912018, guid: 790bda5ee96b29a478ae742daa3d7279, type: 3}
 --- !u!1660057539 &9223372036854775807
